@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>YouTube Downloader</title>
+  <style>
+    body { font-family: Arial, sans-serif; text-align: center; padding: 50px; }
+    form { margin-top: 20px; }
+    input, select, button {
+      padding: 10px;
+      margin: 10px;
+      font-size: 16px;
+    }
+    .flash { color: red; margin: 10px; }
+  </style>
+</head>
+<body>
+  <h1>YouTube Downloader</h1>
+  {% with messages = get_flashed_messages() %}
+    {% if messages %}
+      {% for msg in messages %}
+        <div class="flash">{{ msg }}</div>
+      {% endfor %}
+    {% endif %}
+  {% endwith %}
+  <form method="POST">
+    <input type="text" name="url" placeholder="Enter YouTube URL" size="50" required>
+    <br>
+    <label>
+      <input type="radio" name="choice" value="audio" checked> Audio (MP3)
+    </label>
+    <label>
+      <input type="radio" name="choice" value="video"> Video (MP4)
+    </label>
+    <br>
+    <button type="submit">Download</button>
+  </form>
+</body>
+</html>
