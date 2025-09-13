@@ -4,7 +4,8 @@ import os
 import tempfile
 
 app = Flask(__name__)
-app.secret_key = 'your_secret_key_here'  # Needed for flashing messages
+# Use environment variable for secret key (safer for deployment)
+app.secret_key = os.environ.get("SECRET_KEY", "default_secret")
 
 @app.route('/', methods=['GET', 'POST'])
 def index():
@@ -16,7 +17,7 @@ def index():
             flash('Please enter a YouTube URL.')
             return redirect(url_for('index'))
 
-        # Create a temporary directory to save download
+        # Create a temporary directory to save the download
         temp_dir = tempfile.mkdtemp()
 
         ydl_opts = {
@@ -48,7 +49,7 @@ def index():
                     filename = os.path.splitext(filename)[0] + '.mp3'
             return send_file(filename, as_attachment=True)
         except Exception as e:
-            flash(f'Download error: {str(e)}')
+            flash(f'Download error: {str(e)}. Note: Some videos may require login or are restricted.')
             return redirect(url_for('index'))
 
     return render_template('index.html')
